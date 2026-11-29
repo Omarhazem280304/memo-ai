@@ -1,0 +1,2 @@
+# STRATEGY_REGISTRY
+Implemented research strategies (no validated edge): sma_cross, rsi_mean_reversion, donchian_breakout (rules/assumptions/limitations in code `describe()`). Promotion: needs ≥30 OOS trades, positive expectancy & Sharpe, DD ≤20%, WF Sharpe >0, no overfit flag, ≥14 days & ≥10 trades forward test with positive P&L, human approval; synthetic evidence never qualifies. Status of all: RESEARCH.

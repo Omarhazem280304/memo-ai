@@ -1,0 +1,2 @@
+# RISK_MANAGEMENT
+Defaults (RiskLimits): 0.5% risk/trade, 2% daily loss, 10% max drawdown, exposure ≤1x, 3 positions, order ≤50% equity, data ≤120 s old, bar range ≤15%, auto-suspend after 3 failures. Fail-safe: unverifiable account/market state rejects. Exits always allowed when state is verified. Kill switch + suspension need a named human to reset. Tested limitation: gaps jump stops; loss is bounded only by the notional cap (see test_gap_crash...).

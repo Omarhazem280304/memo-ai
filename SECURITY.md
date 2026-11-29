@@ -1,0 +1,2 @@
+# SECURITY
+Keys: safeStorage-encrypted, never plaintext, never in settings.json. Renderer: contextIsolation, sandbox, no nodeIntegration, CSP, channel allow-list. Untrusted content wrapped + injection-scanned. Permissions default deny (network ask). Trading: hard lock, gate, no withdrawal keys, LLM has no order path, audit chain verifiable. Single-instance lock. Backend binds 127.0.0.1 only. TODO: authenticate local backend API (token) before any non-paper use.

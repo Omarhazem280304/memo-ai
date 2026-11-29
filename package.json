@@ -1,0 +1,27 @@
+{
+  "name": "memo-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MEMO AI - personal desktop intelligence",
+  "type": "module",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node tools/copy-assets.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:py": "cd backend && python3 -m pytest -q",
+    "sprites": "node --import tsx tools/render-sheet.ts",
+    "start": "npm run build && electron .",
+    "smoke": "npm run build && xvfb-run -a env MEMO_SMOKE=1 npx electron . --no-sandbox",
+    "backend": "cd backend && python3 -m uvicorn memo_trading.api:create_app --factory --host 127.0.0.1 --port 8765"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pngjs": "^6.0.5",
+    "electron": "^45.5.0",
+    "pngjs": "^7.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
