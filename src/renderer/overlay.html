@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>MEMO overlay</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;font-family:Consolas,Menlo,monospace}
+#memo{position:absolute;image-rendering:pixelated;cursor:grab;will-change:transform}#girl{position:absolute;image-rendering:pixelated;pointer-events:none;will-change:transform}
+#bubble{position:absolute;max-width:260px;padding:7px 10px 8px;background:#fff6d8;border:3px solid #000;box-shadow:4px 4px 0 #000;font:bold 13px Consolas,Menlo,monospace;color:#111;display:none;white-space:pre-wrap}
+#bubble.sherry{background:#ffe3ef}
+#speaker{display:block;font-size:10px;opacity:.7;margin-bottom:3px}
+#bubble:after{content:"";position:absolute;left:24px;bottom:-14px;border:7px solid transparent;border-top:8px solid #000}
+#tab{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:2px 12px;background:#10162b;color:#e8ecff;border:3px solid #000;border-top:0;box-shadow:3px 3px 0 #000;font:bold 12px Consolas,Menlo,monospace;opacity:.45;cursor:pointer}
+#tab:hover{opacity:1}
+#choices{display:flex;gap:5px;margin-top:7px;direction:ltr}
+#choices[hidden]{display:none}
+#choices button{border:2px solid #25212b;background:#fff;cursor:pointer;font:bold 13px system-ui;padding:3px 8px}
+#yes{background:#c0edb9!important}#no{background:#ffceca!important}
+#session{position:absolute;box-sizing:border-box;width:155px;background:#fff6d8;color:#171421;border:2px solid #171421;padding:3px 6px;font:bold 13px system-ui}
+#session.playing{height:118px}
+#stop{float:right;cursor:pointer}#cup{position:fixed;z-index:2;pointer-events:none;font-size:24px;padding:1px 4px}
+</style></head><body>
+<canvas id="memo" width="64" height="56"></canvas><canvas id="girl" width="64" height="56"></canvas><div id="bubble"><b id="speaker">Memo</b><span id="line" dir="auto"></span><div id="choices" hidden><button id="yes">Yes</button><button id="no">No</button><button id="chat">Chat</button></div></div><div id="session" hidden><span id="status"></span><button id="stop" aria-label="End session">×</button><button id="cup" aria-label="Catch cup">☕</button></div><div id="tab">MEMO ▾</div>
+<script type="module" src="overlay.js"></script></body></html>
+
